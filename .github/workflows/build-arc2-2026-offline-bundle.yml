@@ -55,8 +55,43 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="arc2-2026-kaggle-candidate-20261019"
-          if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG"               --target "$GITHUB_SHA"               --prerelease               --title "ARC-AGI-2 2026 Kaggle candidate — technical package"               --notes-file verification/ARC_PRIZE_2026_READINESS.md
+          TAG="arc2-2026-kaggle-candidate-${GITHUB_SHA}"
+          NOTES="verification/ARC_PRIZE_2026_READINESS.md"
+          ASSETS=(
+            dist/merenvay-arc2-offline-bundle.tar.gz
+            dist/merenvay-arc2-offline-bundle.tar.gz.sha256
+            verification/notebooks/arc_agi2_2026_offline_submission.ipynb
+            "$NOTES"
+          )
+
+          TAG_REF="refs/tags/$TAG"
+          TAG_REFS=$(git ls-remote --tags origin "$TAG_REF" "$TAG_REF^{}")
+          if [[ -n "$TAG_REFS" ]]; then
+            TAG_SHA=$(awk -v ref="$TAG_REF" '
+              $2 == ref { direct = $1 }
+              $2 == ref "^{}" { peeled = $1 }
+              END { print (peeled != "" ? peeled : direct) }
+            ' <<< "$TAG_REFS")
+            if [[ "$TAG_SHA" != "$GITHUB_SHA" ]]; then
+              echo "::error::Release tag $TAG points to $TAG_SHA, expected $GITHUB_SHA"
+              exit 1
+            fi
+
+            RELEASE=$(gh release view "$TAG" --json isDraft,isPrerelease,assets)
+            EXPECTED=$(printf '%s\n' "${ASSETS[@]##*/}" | jq -R . | jq -s 'sort')
+            if ! jq -e --argjson expected "$EXPECTED" '
+              .isPrerelease and (.isDraft | not)
+              and ([.assets[] | select(.state == "uploaded" and .size > 0) | .name] | sort) == $expected
+            ' <<< "$RELEASE" >/dev/null; then
+              echo "::error::Release $TAG is incomplete or has unexpected assets"
+              exit 1
+            fi
+            echo "Prerelease $TAG already published"
+            exit 0
           fi
-          gh release upload "$TAG"             dist/merenvay-arc2-offline-bundle.tar.gz             dist/merenvay-arc2-offline-bundle.tar.gz.sha256             verification/notebooks/arc_agi2_2026_offline_submission.ipynb             verification/ARC_PRIZE_2026_READINESS.md             --clobber
+
+          gh release create "$TAG" "${ASSETS[@]}" \
+            --target "$GITHUB_SHA" \
+            --prerelease \
+            --title "ARC-AGI-2 2026 Kaggle candidate — ${GITHUB_SHA:0:12}" \
+            --notes-file "$NOTES"
