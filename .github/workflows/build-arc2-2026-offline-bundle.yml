@@ -21,6 +21,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Static validation of notebook source
+        run: python3 -m unittest discover -s verification/tests -p 'test_notebook_syntax.py' -v
+
       - name: Install SWI-Prolog and prepare scripts
         run: |
           sudo apt-get update
