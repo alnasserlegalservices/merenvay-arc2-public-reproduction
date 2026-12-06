@@ -1,6 +1,8 @@
 # ARC Prize 2026 ARC-AGI-2 — Competition Readiness
 
-Status: **PREPARED / NOT YET SUBMITTED / NOT YET VERIFIED**
+Status (historical candidate record): **PREPARED / NOT YET SUBMITTED / NOT YET VERIFIED**
+
+> Post-competition clarification (6 December 2026): ARC Prize 2026 has concluded; results were published on 4 December 2026. This receipt documents a technical candidate, **not** proof of Kaggle submission acceptance, executed competition scoring, or an official placement. A notebook source-formatting defect was discovered in the published candidate on 6 December and is addressed by [PR #5](https://github.com/alnasserlegalservices/merenvay-arc2-public-reproduction/pull/5). Historical release assets are not rewritten.
 
 ## Official route
 - Competition: ARC Prize 2026 — ARC-AGI-2 on Kaggle.
@@ -12,7 +14,7 @@ Status: **PREPARED / NOT YET SUBMITTED / NOT YET VERIFIED**
 ## Candidate
 - Public repository: `alnasserlegalservices/merenvay-arc2-public-reproduction`.
 - Existing answer-isolated predictor consumes training demonstrations and test inputs only.
-- Offline bundle contract: attach bundle as Kaggle input; notebook runs `kaggle_entry.py`; output is `/kaggle/working/submission.json`.
+- Offline bundle contract: attach bundle as Kaggle input; notebook directly invokes `build_submission.py` from the verified, extracted archive (`kaggle_entry.py` is a separate wrapper included in the bundle); output is `/kaggle/working/submission.json`.
 - Public reference score remains self-reported and is not used as a hidden-set claim.
 
 ## 2026 competition notebook
