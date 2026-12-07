@@ -19,6 +19,11 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def digest_json_portable(path):
+    """Hash JSON artifacts consistently across CRLF and LF working trees."""
+    return hashlib.sha256(path.read_bytes().replace(b'\r\n', b'\n')).hexdigest()
+
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -41,7 +46,7 @@ def replay_object(out):
     actual = []
     for arm in ARMS:
         name = f'{arm}_predictions.json'
-        require(digest(out / name) == archived[f'results/run1/{name}'],
+        require(digest_json_portable(out / name) == archived[f'results/run1/{name}'],
                 f'Archived predictions differ: {arm}')
         current = score['arms'][arm]
         actual.append((current['correct_test_outputs'], current['total_test_outputs']))
@@ -76,7 +81,7 @@ def replay_negative(out):
     score = read(out / 'score.json')
     for arm, result in score['arms'].items():
         name = f'{arm}_predictions.json'
-        require(digest(out / name) == digest(folder / 'results' / name),
+        require(digest_json_portable(out / name) == digest_json_portable(folder / 'results' / name),
                 f'Negative run predictions differ: {arm}')
         require(result['correct_outputs'] == 0 and not result['solved'],
                 f'Unexpected negative result: {arm}')
