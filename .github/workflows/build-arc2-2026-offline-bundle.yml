@@ -38,6 +38,7 @@ jobs:
           test -s dist/merenvay-arc2-offline-bundle.tar.gz
           test -s dist/merenvay-arc2-offline-bundle.tar.gz.sha256
           cat dist/merenvay-arc2-offline-bundle.tar.gz.sha256
+          ( cd dist && sha256sum --check merenvay-arc2-offline-bundle.tar.gz.sha256 )
           archive_entries=$(mktemp)
           trap 'rm -f "$archive_entries"' EXIT
           tar -tzf dist/merenvay-arc2-offline-bundle.tar.gz > "$archive_entries"
