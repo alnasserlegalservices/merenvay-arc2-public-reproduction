@@ -10,6 +10,27 @@ The earlier Community PR #61 is historical and closed without merge. The follow-
 
 The earlier **120/120** figure is retained only as a first-test-per-task legacy diagnostic, not as the full multi-test ARC-AGI-2 public score.
 
+## December 2026 verification-tooling updates — separate branches
+
+The following maintenance work is recorded on branches separate from `main`. It improves packaging, source integrity and cross-platform verification; it does **not** change the ARC solver, establish a new ARC score, or constitute ARC Prize acceptance.
+
+### Offline ARC-AGI-2 bundle candidate
+
+The branch [`verification/arc2-2026-kaggle-offline`](https://github.com/alnasserlegalservices/merenvay-arc2-public-reproduction/tree/verification/arc2-2026-kaggle-offline) is **15 commits ahead of `main`** in the 12 December 2026 comparison. Its relevant merged maintenance PRs are:
+
+- [PR #3](https://github.com/alnasserlegalservices/merenvay-arc2-public-reproduction/pull/3) — source-commit-specific prerelease tags and protection against replacing prior release assets (merged 2 December).
+- [PR #4](https://github.com/alnasserlegalservices/merenvay-arc2-public-reproduction/pull/4) — inspect the complete archive listing before validating required bundle entries (merged 2 December).
+- [PR #5](https://github.com/alnasserlegalservices/merenvay-arc2-public-reproduction/pull/5) — repair literal escaped line endings in 75 notebook source entries and add static Python-cell compilation checks (merged 6 December; the checks compile cells but do not execute the solver).
+- [PR #7](https://github.com/alnasserlegalservices/merenvay-arc2-public-reproduction/pull/7) — write a portable archive-basename checksum and verify the generated bundle checksum before publication (merged 12 December).
+
+The post-merge [offline bundle build](https://github.com/alnasserlegalservices/merenvay-arc2-public-reproduction/actions/runs/48954716961) completed successfully on 12 December 2026 for that branch. This is a build/packaging result, not a Kaggle competition submission or solver-accuracy result.
+
+### Separate E-RNA verifier portability repair
+
+[PR #6](https://github.com/alnasserlegalservices/merenvay-arc2-public-reproduction/pull/6) was merged on 7 December into the separate `release/erna-arc2-20261110` branch. It normalizes CRLF/LF only for generated JSON prediction artifacts before comparison; source, data and preregistration hashes remain byte-exact. The PR's validation record reports three Windows portability regression tests and a successful local verifier replay. It does not change the solver, frozen predictions or benchmark score.
+
+**Release boundary:** these maintenance branches are not represented as merged into `main`. No new ARC score, hidden-set generalisation, Kaggle acceptance, official rank or ARC Prize Verified result is claimed by these changes.
+
 
 **MERENVAY founder and project maintainer:** Mohammed Mazen Al Nasser ([`@alnasserlegalservices`](https://github.com/alnasserlegalservices)). This identifies the founder and MERENVAY's documented engineering work; upstream Mentova authorship and licensing remain distinct and are credited below.
 
