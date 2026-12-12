@@ -1,18 +1,14 @@
 # MERENVAY ARC-AGI-2 Public Evaluation Reproduction
 
-## Submission status — 11 October 2026
+> MERENVAY is a human-led Legal Intelligence & Decision Assurance product in public beta. This repository documents a separate, bounded ARC-AGI-2 public-evaluation reproduction; it does not measure MERENVAY's legal accuracy or establish product production-readiness.
 
-The earlier ARC Prize Community pull request **#61** was closed without merge after the head branch was force-reset from the submitting account. GitHub's public event log records the submitting account as the actor for both the closure and the same-second force-push; no maintainer rejection comment is recorded.
+## ARC Prize Community submission status — updated 12 December 2026
 
-The corrected submission content has been restored in the fork and preserved on the clean replacement branch `submission/merenvay-arc2-corrected`.
+The earlier Community PR #61 is historical and closed without merge. The follow-up [PR #62](https://github.com/arcprize/ARC-AGI-Community-Leaderboard/pull/62) was revised at the maintainer's request to submit a separate training-derived symbolic baseline, then closed without merge on 6 November 2026. The maintainer's stated reason was that the revised baseline searched a limited set of familiar grid transformations and did not offer a sufficiently distinct method for the curated community showcase. The maintainer expressly stated that the 0.0% public-set score alone was not the reason; a future submission is welcome if a more distinctive, inspectable method is developed ([maintainer review](https://github.com/arcprize/ARC-AGI-Community-Leaderboard/pull/62#issuecomment-6690375421)).
 
-Current defensible public metrics:
-- **94.027778%** community-style task-average
-- **152/167 = 91.017964%** output-weighted
-- **105/120** task IDs fully correct
-- GitHub-hosted generation elapsed: **46.115 s** in run `38120350359` and **24.716 s** in independent rescore run `38124392038`; timing is environment/run dependent, not a speed record
+**Method separation:** The **94.027778% / 152/167 / 105/120** figures documented below belong only to the earlier Mentova-based public-data reproduction pipeline described in this repository. They must not be attributed to the later training-derived symbolic baseline submitted in PR #62. That separate baseline's self-reported public result was **0.0% task-average (0/167 exact outputs; 0/120 tasks fully correct)** with at most two attempts per test input. Neither method has an ARC Prize Verified score or an official leaderboard rank.
 
-The earlier **120/120** figure is retained only as a first-test-per-task legacy diagnostic, not as the full multi-test ARC-AGI-2 public score. Resubmission to the community repository is pending; no official ARC Prize ranking or Verified score is claimed.
+The earlier **120/120** figure is retained only as a first-test-per-task legacy diagnostic, not as the full multi-test ARC-AGI-2 public score.
 
 
 **MERENVAY founder and project maintainer:** Mohammed Mazen Al Nasser ([`@alnasserlegalservices`](https://github.com/alnasserlegalservices)). This identifies the founder and MERENVAY's documented engineering work; upstream Mentova authorship and licensing remain distinct and are credited below.
@@ -21,7 +17,7 @@ A reproducible, bounded runtime-stability repair of the public Mentova ARC-AGI-2
 
 > **Methodology notice — updated 11 October 2026.** The pinned upstream Mentova scorer tests `Computed = TestOut` *inside candidate search*, so the **original** 120/120 run cannot establish answer-independent prediction and covered only one selected test input per public task ID. MERENVAY therefore built a generic answer-isolated submission path that never receives expected test outputs. On the current official ARC-AGI-2 public evaluation data, the frozen pipeline produced a **94.027778% community-style task-average score**, alongside **152/167 exact test outputs = 91.017964%** on an output-weighted/Kaggle-style calculation, with **105/120 task IDs** having all test outputs correct. The same frozen submission SHA-256 was reproduced in two GitHub-hosted runs, with generation elapsed **46.115 s** and **24.716 s** respectively; timing is treated as environment/run dependent. A separate earlier first-candidate diagnostic remains preserved as **120/120 first test inputs**, 20,026 ms, zero failures. The upstream Mentova rule library was developed against these public tasks, so none of these results establishes unseen-task generalisation or ARC Prize verification. GitHub's attestation documents artifact provenance, not generalisation. See [peer-review finding](https://github.com/alnasserlegalservices/merenvay-arc2-public-reproduction/issues/1). No ARC Prize Verified score, official ranking, general-intelligence certificate, global ranking or BSI approval is claimed.
 
-## Current full public multi-test result — answer-isolated
+## Mentova-based full public multi-test result — answer-isolated
 
 A generic submission path was added that serializes **training inputs, training outputs and test inputs only**. Expected test outputs are not passed into prediction. The generated submission is frozen before the separate public scorer reads expected outputs.
 
@@ -36,7 +32,7 @@ Current official public-data regression:
 - original full multi-test regression: https://github.com/alnasserlegalservices/merenvay-arc2-public-reproduction/actions/runs/38120350359
 - independent rescore regression: https://github.com/alnasserlegalservices/merenvay-arc2-public-reproduction/actions/runs/38124392038
 
-These are the current defensible **self-reported public metrics** for the generic answer-isolated pipeline. The 94.027778% figure is the Community-style comparator; the 91.017964% figure is output-weighted. It is not an ARC Prize Verified Semi-Private/Private score and is not an official leaderboard rank.
+These are the published **self-reported public-set metrics** for the Mentova-based generic answer-isolated pipeline. The 94.027778% figure is the Community-style comparator; the 91.017964% figure is output-weighted. They do not describe the later training-derived symbolic baseline submitted in PR #62, are not an ARC Prize Verified Semi-Private/Private score, and are not an official leaderboard rank.
 
 ## Reproducible result of the original public-set scorer
 
@@ -132,7 +128,7 @@ See the text records in [`timestamp/`](timestamp/).
 
 ## Claim boundary
 
-This repository preserves the original **answer-conditioned** public scorer result and adds a separately completed **answer-isolated first-candidate** diagnostic on the same 120 known public tasks. Neither is a score on genuinely unseen tasks: the upstream code was developed against the public data. The result is not ARC Prize Verified, not a legal-reasoning result for MERENVAY's backend, not a global ranking, not a certificate of general intelligence, and not an independent BSI assessment. The earlier community PR #61 is closed without merge; corrected resubmission is pending.
+This repository preserves the original **answer-conditioned** public scorer result and adds a separately completed **answer-isolated first-candidate** diagnostic on the same 120 known public tasks. Neither is a score on genuinely unseen tasks: the upstream code was developed against the public data. The result is not ARC Prize Verified, not a legal-reasoning result for MERENVAY's backend, not a global ranking, not a certificate of general intelligence, and not an independent BSI assessment. The follow-up Community PR #62 was closed without merge on 6 November 2026 after maintainer review. No accepted Community submission, official leaderboard rank, or ARC Prize Verified score is claimed.
 
 ## Responsible AI Use commitment
 
